@@ -13,4 +13,12 @@ Close the game. Under Properties → Compatibility, enable the compatibility too
 
 ## Updates
 
-Change version and hash in flake.nix for new releases. Run `nix build .#northstar` to extract the release alone. Preview before applying. Replaced files are backed up under nixstar-backup.* inside the game folder. Extra files, including custom mods and obsolete files, remain in place.
+Run `nix run .#update` from this folder to check GitHub for the latest stable release. For a new version, Nix checks the ZIP against the published SHA-256 and builds it before the updater replaces the pin in flake.nix. The command then previews game changes. Pass an optional game directory after `--`. Run `nix run . -- --apply` separately to install. Run `nix build .#northstar` to extract the release alone. Preview before applying. Replaced files are backed up under nixstar-backup.* inside the game folder. Extra files, including custom mods and obsolete files, remain in place.
+
+## Mods and graphical front end
+
+Run `nix run .#gui` to open [FlightCore](https://docs.northstar.tf/Wiki/installing-northstar/northstar-installers/flightcore-guide/). If prompted, select the same Titanfall2 folder used by the installer, normally `~/.local/share/Steam/steamapps/common/Titanfall2`. Browse online mods and manage installed mods there. Close the game before making changes.
+
+Use the flake for Northstar updates to keep the installed version aligned with flake.nix. FlightCore can also update Northstar independently, which can put it ahead of the pin. Mods managed in FlightCore are local to the game installation and are not pinned by this flake. The installer leaves extra files alone, but can replace files at paths shipped by Northstar.
+
+Launch from Steam with `%command% -northstar` to use the Proton version selected in Steam.

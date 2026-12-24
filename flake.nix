@@ -28,7 +28,16 @@
         '';
       };
     in {
-      packages.${system} = { inherit northstar; default = installer; };
+      packages.${system} = {
+        inherit northstar;
+        default = installer;
+        gui = pkgs.flightcore;
+        update = pkgs.writeShellApplication {
+          name = "update";
+          runtimeInputs = [ pkgs.curl pkgs.python3 ];
+          text = ''exec python3 ${./update.py} "$@"'';
+        };
+      };
       apps.${system}.default = {
         type = "app";
         program = "${installer}/bin/nixstar";
